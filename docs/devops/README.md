@@ -36,13 +36,17 @@ main                 ← protegida, solo merge vía Pull Request revisado
 
 ### Opción A — GitHub (plataforma seleccionada por el equipo)
 
-1. Crear repositorio `armenia-fauna` en GitHub (organización o cuenta del equipo).
-2. Subir el repositorio local:
+1. **Crear el repositorio en la web:** abrir https://github.com/new y configurar:
+   - **Repository name:** `armenia-fauna`
+   - **Owner:** tu cuenta u organización del equipo
+   - **Visibility:** **Public** (lectura abierta para el evaluador; si prefieres privado, añade al docente como *Reader* en el paso 3)
+   - **NO marcar** *Add a README file*, *Add .gitignore* ni *Choose a license*: esos archivos ya existen en el repositorio local y marcarlos provocaría conflictos en el primer push
+   - Pulsar **Create repository** y copiar la URL HTTPS/SSH que aparece en *Quick setup*
+2. **Subir el repositorio local** (con el script incluido, que publica `main` y `develop`):
    ```bash
-   git remote add origin https://github.com/<usuario>/armenia-fauna.git
-   git branch -M main
-   git push -u origin main
+   ./docs/devops/publicar_github.sh https://github.com/<usuario>/armenia-fauna.git
    ```
+   Si GitHub pide credenciales por HTTPS, usa un *Personal Access Token* con permiso `Contents: Read and write` (`Settings → Developer settings → Personal access tokens → Fine-grained tokens`), o configura SSH con tu clave pública (`cat ~/.ssh/id_ed25519.pub` → `Settings → SSH and GPG keys → New SSH key`) y usa la URL `git@github.com:<usuario>/armenia-fauna.git`.
 3. **Settings → General → Visibility**: marcar **Public** para lectura abierta sin sesión (recomendado para la evaluación), o **Private** e invitar al docente/evaluador como **Reader** en *Settings → Collaborators* con permiso `Read`.
 4. **Settings → Branches → Branch protection rules** sobre `main`: exigir Pull Request con al menos 1 aprobación y paso de `.github/workflows/ci.yml`.
 5. **Actions** se activa automáticamente con `.github/workflows/ci.yml`; verificar los artefactos `web-dist`, `desktop-exe`, `mobile-apk` y `evidencias-calidad` en cada ejecución.
