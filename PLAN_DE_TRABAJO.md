@@ -31,7 +31,7 @@
 | **5 — Escritorio, móvil y calidad** | 10–11 | Cliente Tkinter + `.exe`, cliente Kotlin/Compose + `.apk`, diagramas UML, análisis de código limpio, normas ISO, `tools/generar_metricas.py` | I4 + I3 |
 | **6 — Cierre y sustentación** | 12 | `Proyecto.md` completo con enlaces del Cap. 2.5, video con los 4 integrantes (cámara activa), carga en plataforma y verificación del repositorio | Todos (I4 coordina) |
 
-**Estado del Sprint 0 (29 dic 2026):** repositorio Git local inicializado en `main`; pipelines `.github/workflows/ci.yml`, `azure-pipelines.yml`, `.gitlab-ci.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/CODEOWNERS`, `docs/devops/README.md` y `docs/devops/ENTREGABLES.md` creados. Plataforma seleccionada: **GitHub** (pendiente crear remoto, activar lectura y copiar URL en `Proyecto.md` §2.5). Guía detallada en `docs/devops/README.md`.
+**Estado del Sprint 0 (29 dic 2026):** completado. Repositorio remoto https://github.com/JorgePalacioD/armenia-fauna (público, lectura verificada sin sesión) con ramas `main` y `develop`, pipelines `.github/workflows/ci.yml`, `azure-pipelines.yml`, `.gitlab-ci.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/CODEOWNERS`, `docs/devops/README.md` y `docs/devops/ENTREGABLES.md`. URL enlazada en `Proyecto.md` §2.5. Pendiente para Sprint 1: sustituir marcadores de `CODEOWNERS` y crear commits/PRs con las identidades de los 4 integrantes.
 
 ---
 

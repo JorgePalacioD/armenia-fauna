@@ -17,7 +17,7 @@ Alineado con la rúbrica del Proyecto ACA (Calidad de Software) y el Capítulo 2
 | 11 | Instrucciones de instalación | `README.md`, `docs/devops/README.md` | Listo | Seguir pasos |
 | 12 | Documento IEEE | `Proyecto.md`, `PLAN_DE_TRABAJO.pdf` | Listo (enlaces por completar) | Cargar en plataforma |
 | 13 | CI/CD multiplataforma | `.github/workflows/ci.yml`, `azure-pipelines.yml`, `.gitlab-ci.yml` | Listo | Pipeline verde |
-| 14 | Permisos de lectura activos | Configuración GitHub (público o Reader) | **Pendiente en remoto** | Abrir en incógnito |
+| 14 | Permisos de lectura activos | https://github.com/JorgePalacioD/armenia-fauna (público) | **Completado** | Verificado sin sesión el 29 dic 2026 |
 | 15 | Historial colaborativo 4 integrantes | Commits/PRs por `I1`–`I4` | **Pendiente en remoto** | `git shortlog -sn` |
 | 16 | Video con cámara activa (4 integrantes) | Enlace en Capítulo 2.5 | **Pendiente** | Reproducir con permisos |
 
@@ -26,6 +26,6 @@ Alineado con la rúbrica del Proyecto ACA (Calidad de Software) y el Capítulo 2
 - [x] Inicializar repositorio Git local en `main` con `.gitignore` que versiona artefactos compilados.
 - [x] Añadir pipelines CI/CD (GitHub Actions, Azure DevOps y GitLab), plantilla de PR, `CODEOWNERS` y guía de permisos de lectura.
 - [x] Publicar checklist de entregables.
-- [ ] Crear repositorio remoto en GitHub y configurar permisos de lectura (público o Reader).
-- [ ] Configurar identidad de los 4 integrantes y estrategia de ramas `feature/I1..I4`.
-- [ ] Copiar la URL del repositorio en `Proyecto.md` §2.5.
+- [x] Crear repositorio remoto en GitHub (`https://github.com/JorgePalacioD/armenia-fauna`) y configurar permisos de lectura (público, verificado sin sesión).
+- [x] Copiar la URL del repositorio en `Proyecto.md` §2.5.
+- [ ] Configurar identidad de los 4 integrantes y ramas `feature/I1..I4` para los commits/PRs del Sprint 1 en adelante.

@@ -167,7 +167,7 @@ El producto se entrega completo y funcional en tres entornos integrados sobre la
 | **Aplicación Móvil** | Kotlin + Jetpack Compose (Android SDK 34) | `mobile/` | `app-debug.apk` |
 | **Backend y BD** | FastAPI + SQLAlchemy async + PostgreSQL 16 | `app/`, `alembic/`, `docker-compose.yml` | Docker Compose |
 
-**Enlace al Repositorio DevOps:** `[COMPLETAR CON LA URL del repositorio AZURE DEVOPS / GITLAB CON PERMISOS DE LECTURA HABILITADOS]`  
+**Enlace al Repositorio DevOps:** https://github.com/JorgePalacioD/armenia-fauna (repositorio público con permisos de lectura activos, verificado sin sesión; incluye código de los tres entornos, artefactos compilados, diagramas UML, evidencias de pruebas, reportes métricos, pipelines CI/CD y `README.md`)  
 Debe contener: código fuente de los tres entornos, ejecutables/instaladores compilados, diagramas UML (`docs/uml/`), evidencias de pruebas (`tests/`, `docs/calidad/`), reportes métricos (`tools/generar_metricas.py`, `docs/calidad/reporte_metricas.md`), `README.md` y este documento `Proyecto.md`.
 
 **Enlace al Video de Sustentación:** `[COMPLETAR CON LA URL DEL VIDEO CON PERMISOS DE VISUALIZACIÓN HABILITADOS]`  
