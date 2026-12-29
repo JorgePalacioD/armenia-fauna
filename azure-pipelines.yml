@@ -1,0 +1,108 @@
+# Pipeline CI/CD — Armenia Fauna Callejera (Azure DevOps)
+# Construye y publica artefactos de los tres entornos + evidencias de calidad.
+trigger:
+  branches:
+    include:
+      - main
+      - develop
+pr:
+  branches:
+    include:
+      - main
+      - develop
+
+variables:
+  pythonVersion: '3.11'
+  nodeVersion: '20.x'
+
+stages:
+  - stage: Calidad_y_Backend
+    displayName: 'Calidad, pruebas y API'
+    jobs:
+      - job: Backend
+        pool:
+          vmImage: 'ubuntu-latest'
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: $(pythonVersion)
+          - script: |
+              python -m pip install --upgrade pip
+              pip install -r requirements.txt
+              pip install pytest pytest-asyncio ruff
+            displayName: 'Instalar dependencias Python'
+          - script: ruff check app tests tools desktop
+            displayName: 'Análisis estático (código limpio)'
+            continueOnError: true
+          - script: pytest -q
+            displayName: 'Pruebas automatizadas'
+          - script: python tools/generar_metricas.py
+            displayName: 'Generar reporte métrico'
+          - task: PublishTestResults@2
+            condition: always()
+            inputs:
+              testResultsFiles: '**/test-results.xml'
+              failTaskOnFailedTests: true
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: 'docs/calidad'
+              artifact: 'evidencias-calidad'
+
+  - stage: Entornos
+    displayName: 'Compilación multiplataforma'
+    dependsOn: Calidad_y_Backend
+    jobs:
+      - job: Web
+        pool:
+          vmImage: 'ubuntu-latest'
+        steps:
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(nodeVersion)
+          - script: |
+              cd frontend
+              npm ci
+              npm run build
+            displayName: 'Build Sitio Web (React)'
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: 'frontend/dist'
+              artifact: 'web-dist'
+
+      - job: Escritorio
+        pool:
+          vmImage: 'windows-latest'
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: $(pythonVersion)
+          - script: |
+              cd desktop
+              python -m pip install -r requirements.txt
+              pyinstaller --onefile --name ArmeniaFauna client.py
+            displayName: 'Compilar Ejecutable de Escritorio (.exe)'
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: 'desktop/dist'
+              artifact: 'desktop-exe'
+
+      - job: Movil
+        pool:
+          vmImage: 'ubuntu-latest'
+        steps:
+          - task: JavaToolInstaller@0
+            inputs:
+              versionSpec: '17'
+              jdkArchitectureOption: 'x64'
+              jdkSourceOption: 'PreInstalled'
+          - script: |
+              cd mobile
+              chmod +x gradlew
+              ./gradlew assembleDebug
+            displayName: 'Compilar APK Android (Kotlin/Compose)'
+            continueOnError: true
+          - task: PublishPipelineArtifact@1
+            condition: succeeded()
+            inputs:
+              targetPath: 'mobile/app/build/outputs/apk/debug'
+              artifact: 'mobile-apk'

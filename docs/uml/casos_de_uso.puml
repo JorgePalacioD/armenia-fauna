@@ -1,0 +1,60 @@
+@startuml
+title Diagrama de Casos de Uso — Armenia Fauna Callejera
+left to right direction
+skinparam actorStyle awesome
+
+actor "Ciudadano Adoptante" as Ciudadano
+actor "Brigadista Rescatista" as Brigadista
+actor "Operador Veterinario" as Veterinario
+actor "Admin Alcaldía" as Admin
+
+package "Sistema Armenia Fauna" {
+  usecase "Iniciar sesión (JWT)" as Login
+  usecase "Reportar avistamiento" as Reporte
+  usecase "Consultar catálogo de adopción" as Catalogo
+  usecase "Registrar adoptante" as Adoptante
+  usecase "Solicitar adopción" as Solicitud
+  usecase "Registrar animal / clasificar / geolocalizar" as RegAnimal
+  usecase "Consultar ficha y anotaciones" as Ficha
+  usecase "Registrar vacuna / desparasitación / clínica" as Sanidad
+  usecase "Consultar alertas de vacunación" as Alertas
+  usecase "Registrar esterilización y campañas" as Esterilizacion
+  usecase "Editar / eliminar anotaciones" as EditarAnot
+  usecase "Evaluar adopción y acta de entrega" as Evaluar
+  usecase "Programar seguimiento post-adopción" as Seguimiento
+  usecase "Eliminar animal" as Eliminar
+  usecase "Consultar KPIs y exportar CSV" as KPIs
+  usecase "Gestionar usuarios y roles" as Usuarios
+}
+
+Ciudadano --> Login
+Ciudadano --> Reporte
+Ciudadano --> Catalogo
+Ciudadano --> Adoptante
+Ciudadano --> Solicitud
+Ciudadano --> Ficha
+
+Brigadista --> Login
+Brigadista --> RegAnimal
+Brigadista --> Ficha
+Brigadista --> Alertas
+
+Veterinario --> Login
+Veterinario --> Sanidad
+Veterinario --> Esterilizacion
+Veterinario --> EditarAnot
+Veterinario --> Alertas
+Veterinario --> Ficha
+Veterinario --> KPIs
+
+Admin --> Login
+Admin --> Usuarios
+Admin --> Eliminar
+Admin --> KPIs
+Admin --> Evaluar
+Admin --> Seguimiento
+Admin --> RegAnimal
+Admin --> Sanidad
+Admin --> Esterilizacion
+
+@enduml

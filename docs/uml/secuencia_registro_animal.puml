@@ -1,0 +1,23 @@
+@startuml
+title Diagrama de Secuencia — Registro de animal con código automático y edad calculada
+actor "Brigadista" as B
+participant "Web / Desktop / Mobile" as UI
+participant "POST /api/v1/animals/" as API
+participant "Auth (JWT/RBAC)" as Auth
+participant "_generate_next_code" as Gen
+database "PostgreSQL" as DB
+
+B -> UI: Ingresa nombre, mes/año de nacimiento, foto y ubicación GPS
+UI -> UI: calcAgeMonths(mes, año)
+UI -> API: POST /animals/ (Bearer token, sin code)
+API -> Auth: validar token y rol
+Auth --> API: usuario autorizado
+API -> Gen: siguiente código numérico
+Gen -> DB: SELECT code FROM animals
+DB --> Gen: códigos existentes
+Gen --> API: 00001 / 00002 ...
+API -> DB: INSERT animal (code, name, estimated_age_months, photo_url, coords)
+DB --> API: fila creada
+API --> UI: 201 AnimalResponse
+UI --> B: Muestra ficha con código asignado y edad calculada
+@enduml

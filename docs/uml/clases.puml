@@ -1,0 +1,132 @@
+@startuml
+title Diagrama de Clases — Modelo de Dominio
+skinparam classAttributeIconSize 0
+
+enum UserRole {
+  admin_alcaldia
+  operador_veterinario
+  brigadista_rescatista
+  ciudadano_adoptante
+}
+enum Species { canino; felino }
+enum AnimalSituation {
+  en_calle
+  en_hogar_paso
+  en_centro_bienestar
+  en_proceso_adopcion
+  adoptado
+  fallecido
+}
+enum SterilizationStatus { entero; esterilizado; programado }
+enum AdoptionStatus { pendiente; en_estudio; aprobada; rechazada }
+
+class User {
+  +UUID id
+  +String email
+  +String hashed_password
+  +String full_name
+  +UserRole role
+  +Boolean is_active
+}
+class Animal {
+  +UUID id
+  +String code
+  +String name
+  +Species species
+  +String breed
+  +Sex sex
+  +Int estimated_age_months
+  +String color_marks
+  +String photo_url
+  +HealthStatus health_status
+  +AnimalSituation situation
+  +VulnerabilityLevel vulnerability_level
+  +Temperament temperament
+  +Float latitude
+  +Float longitude
+  +String neighborhood
+  +String comuna
+}
+class VaccinationRecord {
+  +UUID id
+  +String vaccine_type
+  +String lot
+  +Date applied_at
+  +Date next_due_at
+  +String veterinarian
+}
+class DewormingRecord {
+  +UUID id
+  +DewormingKind kind
+  +String product
+  +String active_ingredient
+  +Date applied_at
+  +Date next_due_at
+}
+class ClinicalRecord {
+  +UUID id
+  +String diagnosis
+  +String treatment
+  +Boolean zoonotic_alert
+  +String alert_zone
+}
+class SterilizationRecord {
+  +UUID id
+  +SterilizationStatus status
+  +Date procedure_date
+  +String veterinarian
+  +String responsible_entity
+}
+class SterilizationCampaign {
+  +UUID id
+  +String name
+  +String comuna
+  +Date campaign_date
+  +Int animals_sterilized
+}
+class Adopter {
+  +UUID id
+  +String full_name
+  +String document_id
+  +String phone
+  +String housing_type
+  +Boolean responsible_commitment
+}
+class AdoptionRequest {
+  +UUID id
+  +AdoptionStatus status
+  +Date request_date
+  +Date delivery_date
+  +String delivery_act_number
+}
+class PostAdoptionFollowUp {
+  +UUID id
+  +Date scheduled_at
+  +Date completed_at
+  +String report
+  +Boolean welfare_ok
+}
+class SightingReport {
+  +UUID id
+  +Species species
+  +String description
+  +Float latitude
+  +Float longitude
+  +String status
+}
+
+User "1" -- "0..*" Animal : registra >
+User "0..1" -- "0..*" SightingReport : reporta >
+Animal "1" -- "0..*" VaccinationRecord : posee >
+Animal "1" -- "0..*" DewormingRecord : posee >
+Animal "1" -- "0..*" ClinicalRecord : posee >
+Animal "1" -- "0..*" SterilizationRecord : posee >
+Animal "1" -- "0..*" AdoptionRequest : solicita >
+Adopter "1" -- "0..*" AdoptionRequest : realiza >
+AdoptionRequest "1" -- "0..*" PostAdoptionFollowUp : verifica >
+User ..> UserRole
+Animal ..> Species
+Animal ..> AnimalSituation
+SterilizationRecord ..> SterilizationStatus
+AdoptionRequest ..> AdoptionStatus
+@enduml

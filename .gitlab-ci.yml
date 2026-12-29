@@ -1,0 +1,75 @@
+# Pipeline CI/CD — Armenia Fauna Callejera (GitLab DevOps)
+image: python:3.11
+
+stages:
+  - calidad
+  - compilar
+  - publicar
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+    - frontend/node_modules/
+
+calidad:backend:
+  stage: calidad
+  script:
+    - pip install -r requirements.txt pytest pytest-asyncio ruff
+    - ruff check app tests tools desktop || true
+    - pytest -q
+    - python tools/generar_metricas.py
+  artifacts:
+    paths:
+      - docs/calidad/reporte_metricas.md
+      - docs/calidad/reporte_metricas.json
+
+compilar:web:
+  stage: compilar
+  image: node:20
+  script:
+    - cd frontend && npm ci && npm run build
+  artifacts:
+    paths:
+      - frontend/dist/
+  needs: ["calidad:backend"]
+
+compilar:escritorio:
+  stage: compilar
+  image: python:3.11
+  script:
+    - cd desktop && pip install -r requirements.txt && pyinstaller --onefile --name ArmeniaFauna client.py
+  artifacts:
+    paths:
+      - desktop/dist/
+  needs: ["calidad:backend"]
+
+compilar:movil:
+  stage: compilar
+  image: openjdk:17
+  script:
+    - echo "Requiere Android SDK; ejecutar ./gradlew assembleDebug con la imagen android-sdk o en Android Studio"
+    - cd mobile && ./gradlew assembleDebug
+  artifacts:
+    paths:
+      - mobile/app/build/outputs/apk/debug/
+  allow_failure: true
+  needs: ["calidad:backend"]
+
+publicar:evidencias:
+  stage: publicar
+  script:
+    - echo "Artefactos listos: frontend/dist, desktop/dist, mobile/app/build/outputs/apk/debug, docs/calidad"
+  artifacts:
+    paths:
+      - frontend/dist/
+      - desktop/dist/
+      - mobile/app/build/outputs/apk/debug/
+      - docs/calidad/
+      - docs/uml/
+      - Proyecto.md
+      - PLAN_DE_TRABAJO.md
+      - README.md
+  needs: ["compilar:web", "compilar:escritorio", "compilar:movil"]

@@ -1,0 +1,20 @@
+@startuml
+title Diagrama de Despliegue — Producto Multiplataforma
+node "Navegador Web" {
+  component "Sitio Web React (Vite)" as Web
+}
+node "PC Usuario" {
+  component "Ejecutable Escritorio (Python/Tkinter + PyInstaller)" as Desktop
+}
+node "Dispositivo Android" {
+  component "App Móvil (Kotlin + Jetpack Compose APK)" as Mobile
+}
+node "Servidor / Docker Compose" {
+  component "FastAPI (Python 3.11 + Uvicorn)" as API
+  component "PostgreSQL 16" as DB
+}
+Web --> API : HTTPS / JSON (JWT)
+Desktop --> API : HTTP / JSON (JWT)
+Mobile --> API : HTTP / JSON (JWT)
+API --> DB : SQLAlchemy async (asyncpg)
+@enduml

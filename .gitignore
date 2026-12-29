@@ -1,0 +1,19 @@
+# Entornos y secretos
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.env
+.venv/
+venv/
+*.egg-info/
+
+# Dependencias instaladas (el código compilado SÍ se versiona)
+frontend/node_modules/
+
+# Salidas temporales de compilación local (los artefactos finales se publican en releases/)
+build/
+*.log
+
+# No se ignoran: frontend/dist/, desktop/dist/*.exe, mobile/**/app-debug.apk
+# (son evidencia del producto multiplataforma solicitado)

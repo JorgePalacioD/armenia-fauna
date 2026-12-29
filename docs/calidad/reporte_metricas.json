@@ -1,0 +1,27 @@
+{
+  "generado": "2026-12-26T15:04:33",
+  "producto": {
+    "archivos_python": 45,
+    "archivos_frontend": 13,
+    "loc_backend": 2331,
+    "loc_frontend": 1243,
+    "loc_pruebas": 135,
+    "loc_total_codigo": 3709,
+    "endpoints_api": 44,
+    "modelos_sqlalchemy": 7,
+    "schemas_pydantic": 8,
+    "modulos_endpoint": 7,
+    "funciones_analizadas": 83,
+    "complejidad_ciclomatica_media": 2.64,
+    "complejidad_maxima": {
+      "file": "desktop/client.py",
+      "function": "_build_create",
+      "complexity": 11
+    }
+  },
+  "proceso": {
+    "casos_prueba_automatizados": 1,
+    "modulos_con_validacion_pydantic": 8,
+    "migraciones_alembic": 1
+  }
+}

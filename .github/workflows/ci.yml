@@ -1,0 +1,92 @@
+name: Armenia Fauna — CI Multiplataforma
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  calidad-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest pytest-asyncio ruff
+      - name: Analisis estatico
+        run: ruff check app tests tools desktop || true
+      - name: Pruebas automatizadas
+        run: pytest -q
+      - name: Reporte metrico
+        run: python tools/generar_metricas.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-calidad
+          path: docs/calidad/
+
+  web:
+    needs: calidad-backend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build Sitio Web
+        run: |
+          cd frontend
+          npm ci
+          npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: frontend/dist/
+
+  escritorio:
+    needs: calidad-backend
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compilar ejecutable .exe
+        run: |
+          cd desktop
+          python -m pip install -r requirements.txt
+          pyinstaller --onefile --name ArmeniaFauna client.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-exe
+          path: desktop/dist/ArmeniaFauna.exe
+
+  movil:
+    needs: calidad-backend
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compilar APK Android
+        run: |
+          cd mobile
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: mobile-apk
+          path: mobile/app/build/outputs/apk/debug/app-debug.apk
