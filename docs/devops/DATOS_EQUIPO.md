@@ -7,6 +7,7 @@ Para ejecutar el plan de trabajo (`PLAN_DE_TRABAJO.md`) hasta la entrega, cada i
 | Dato | Para qué se usa | Ejemplo |
 |---|---|---|
 | Nombre completo | Autoría real de commits/PRs y créditos en `Proyecto.md` | `Ana Torres Ruiz` |
+| Número de ficha | Identificación institucional en la portada de `Proyecto.md` (junto al nombre) | `55543` |
 | Correo electrónico asociado a GitHub | Identidad de autor en `git config user.email` y trazabilidad de commits | `ana.torres@correo.com` |
 | Usuario de GitHub (`@usuario`) | Generar `.github/CODEOWNERS`, invitar colaboradores y revisar PRs | `@anatorres` |
 | Rol asignado (I1–I4) | Matriz RACI y `CODEOWNERS` | `I3 — Frontend Web + Móvil` |
@@ -14,10 +15,10 @@ Para ejecutar el plan de trabajo (`PLAN_DE_TRABAJO.md`) hasta la entrega, cada i
 Formato para copiar y pegar en el chat del equipo:
 
 ```text
-I1 | Nombre:  | Correo GitHub:  | Usuario GitHub:  | Rol: Líder / Arquitecto + Backend API
-I2 | Nombre:  | Correo GitHub:  | Usuario GitHub:  | Rol: Backend sanitario + Calidad
-I3 | Nombre:  | Correo GitHub:  | Usuario GitHub:  | Rol: Frontend Web + Cliente Móvil
-I4 | Nombre:  | Correo GitHub:  | Usuario GitHub:  | Rol: Escritorio + Documentación ISO/QA
+I1 | Nombre:  | Ficha:  | Correo GitHub:  | Usuario GitHub:  | Rol: Líder / Arquitecto + Backend API
+I2 | Nombre:  | Ficha:  | Correo GitHub:  | Usuario GitHub:  | Rol: Backend sanitario + Calidad
+I3 | Nombre:  | Ficha:  | Correo GitHub:  | Usuario GitHub:  | Rol: Frontend Web + Cliente Móvil
+I4 | Nombre:  | Ficha:  | Correo GitHub:  | Usuario GitHub:  | Rol: Escritorio + Documentación ISO/QA
 ```
 
 ## 2. Datos obligatorios del producto y la sustentación

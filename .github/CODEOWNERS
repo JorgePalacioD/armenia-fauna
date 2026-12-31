@@ -1,22 +1,24 @@
-# Propietarios por área (sustituir los correos por los de los 4 integrantes del equipo)
+# Generado por tools/configurar_equipo.py a partir de docs/devops/equipo.json
 # Cada PR requiere revisión de al menos un propietario distinto al autor.
 
-/app/core/                 @I1-LIDER
-/app/models/               @I1-LIDER
-/app/api/v1/endpoints/animals.py @I1-LIDER
-/app/api/v1/endpoints/reports.py @I1-LIDER
-/app/api/v1/endpoints/health.py  @I2-CALIDAD
-/app/api/v1/endpoints/sterilizations.py @I2-CALIDAD
-/app/api/v1/endpoints/adoptions.py @I2-CALIDAD
-/app/services/             @I2-CALIDAD
-/tests/                    @I2-CALIDAD
-/tools/                    @I2-CALIDAD
-/frontend/                 @I3-WEB-MOVIL
-/mobile/                   @I3-WEB-MOVIL
-/desktop/                  @I4-ESCRITORIO-QA
-/docs/                     @I4-ESCRITORIO-QA
-/Proyecto.md               @I4-ESCRITORIO-QA
-/PLAN_DE_TRABAJO.md        @I1-LIDER @I4-ESCRITORIO-QA
-/README.md                 @I4-ESCRITORIO-QA
-/azure-pipelines.yml       @I1-LIDER @I4-ESCRITORIO-QA
-/.gitlab-ci.yml            @I1-LIDER @I4-ESCRITORIO-QA
+/app/core/ @JorgePalacioD
+/app/models/ @JorgePalacioD
+/app/api/v1/endpoints/animals.py @JorgePalacioD
+/app/api/v1/endpoints/reports.py @JorgePalacioD
+/app/api/v1/endpoints/health.py @moisesperdomop-cloud
+/app/api/v1/endpoints/sterilizations.py @moisesperdomop-cloud
+/app/api/v1/endpoints/adoptions.py @moisesperdomop-cloud
+/app/services/ @moisesperdomop-cloud
+/tests/ @moisesperdomop-cloud
+/tools/ @moisesperdomop-cloud
+/frontend/ @gustavomercadopa-max
+/mobile/ @gustavomercadopa-max
+/desktop/ @KevinAlejandroParra
+/docs/ @KevinAlejandroParra
+/Proyecto.md @KevinAlejandroParra
+/README.md @KevinAlejandroParra
+
+# Responsabilidades transversales
+/PLAN_DE_TRABAJO.md @JorgePalacioD @KevinAlejandroParra
+/azure-pipelines.yml @JorgePalacioD @KevinAlejandroParra
+/.github/workflows/ci.yml @JorgePalacioD @KevinAlejandroParra

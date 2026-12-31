@@ -28,4 +28,5 @@ Alineado con la rúbrica del Proyecto ACA (Calidad de Software) y el Capítulo 2
 - [x] Publicar checklist de entregables.
 - [x] Crear repositorio remoto en GitHub (`https://github.com/JorgePalacioD/armenia-fauna`) y configurar permisos de lectura (público, verificado sin sesión).
 - [x] Copiar la URL del repositorio en `Proyecto.md` §2.5.
-- [ ] Configurar identidad de los 4 integrantes y ramas `feature/I1..I4` para los commits/PRs del Sprint 1 en adelante.
+- [x] Registrar nombres, fichas, correos y usuarios GitHub de los 4 integrantes en `docs/devops/equipo.json`, portada de `Proyecto.md`, `PLAN_DE_TRABAJO.md` y `CODEOWNERS`.
+- [ ] Invitar a los 4 usuarios GitHub como colaboradores *Write* y crear commits/PRs propios en `feature/I1..I4` desde el Sprint 1.

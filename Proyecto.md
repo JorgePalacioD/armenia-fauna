@@ -3,8 +3,18 @@
 **Título:** Sistema de información multiplataforma para la clasificación, control poblacional, gestión sanitaria y adopción de fauna callejera en Armenia (Quindío, Colombia)
 
 **Asignatura:** Calidad de Software (Proyecto ACA)  
-**Integrantes:** Equipo de 4 personas (ver distribución de roles en `PLAN_DE_TRABAJO.md`)  
-**Fecha:** 26 de diciembre de 2026  
+**Integrantes:**
+
+<!-- INTEGRANTES:INICIO -->
+| Código | Nombre | Ficha | Rol en el proyecto | Usuario GitHub |
+|---|---|---|---|---|
+| I1 | Jorge Andres Palacio Diaz | 55543 | Líder / Arquitecto + Backend API | @JorgePalacioD |
+| I2 | Moises David Perdomo Perpiñan | 55543 | Backend sanitario + Calidad | @moisesperdomop-cloud |
+| I3 | Gustavo Adolfo Mercado Paternina | 55537 | Frontend Web + Cliente Móvil | @gustavomercadopa-max |
+| I4 | Kevin Alejandro Parra Cifuentes | 55537 | Cliente Escritorio + Documentación ISO/QA | @KevinAlejandroParra |
+<!-- INTEGRANTES:FIN -->
+
+**Fecha:** 31 de diciembre de 2026  
 **Formato:** Norma IEEE para documentación técnica de proyectos de software (sesión 1): portada, resumen, capítulos numerados jerárquicamente, figuras/tablas numeradas y referencias en estilo IEEE.
 
 ---

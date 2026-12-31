@@ -8,12 +8,12 @@
 
 ## 1. Distribución de roles (participación equitativa)
 
-| Integrante | Rol | Responsabilidades principales | Evidencia obligatoria en DevOps |
-|---|---|---|---|
-| **I1** | Líder / Arquitecto + Backend API | Arquitectura limpia, modelos, migraciones Alembic, RBAC/JWT, endpoints de animales y reportes, Docker | ≥ 1 commit y 1 PR por sprint; revisión de PRs de I2 e I4; exposición en video |
-| **I2** | Backend sanitario + Calidad | Vacunas/desparasitación/clínico, esterilización/campañas, alertas, KPIs, pruebas `pytest`, generador de métricas | ≥ 1 commit y 1 PR por sprint; casos de prueba y reporte métrico; exposición en video |
-| **I3** | Frontend Web + Cliente Móvil | React (Vite) y Kotlin/Jetpack Compose: login, ficha animal, formularios, GPS, anotaciones, catálogo y reportes | ≥ 1 commit y 1 PR por sprint; build Web y APK; exposición en video |
-| **I4** | Cliente Escritorio + Documentación ISO/QA | Python/Tkinter + PyInstaller, documentos IEEE (`Proyecto.md`), UML, `codigo_limpio.md`, `normas_iso.md`, README y organización del video | ≥ 1 commit y 1 PR por sprint; diagramas y evidencias; exposición en video |
+| Integrante | Nombre (Ficha) · GitHub | Rol | Responsabilidades principales | Evidencia obligatoria en DevOps |
+|---|---|---|---|---|
+| **I1** | Jorge Andres Palacio Diaz (55543) · @JorgePalacioD | Líder / Arquitecto + Backend API | Arquitectura limpia, modelos, migraciones Alembic, RBAC/JWT, endpoints de animales y reportes, Docker | ≥ 1 commit y 1 PR por sprint; revisión de PRs de I2 e I4; exposición en video |
+| **I2** | Moises David Perdomo Perpiñan (55543) · @moisesperdomop-cloud | Backend sanitario + Calidad | Vacunas/desparasitación/clínico, esterilización/campañas, alertas, KPIs, pruebas `pytest`, generador de métricas | ≥ 1 commit y 1 PR por sprint; casos de prueba y reporte métrico; exposición en video |
+| **I3** | Gustavo Adolfo Mercado Paternina (55537) · @gustavomercadopa-max | Frontend Web + Cliente Móvil | React (Vite) y Kotlin/Jetpack Compose: login, ficha animal, formularios, GPS, anotaciones, catálogo y reportes | ≥ 1 commit y 1 PR por sprint; build Web y APK; exposición en video |
+| **I4** | Kevin Alejandro Parra Cifuentes (55537) · @KevinAlejandroParra | Cliente Escritorio + Documentación ISO/QA | Python/Tkinter + PyInstaller, documentos IEEE (`Proyecto.md`), UML, `codigo_limpio.md`, `normas_iso.md`, README y organización del video | ≥ 1 commit y 1 PR por sprint; diagramas y evidencias; exposición en video |
 
 > **Regla de colaboración (40% de la nota):** cada integrante debe tener historial visible de commits y pull requests con revisiones cruzadas. No se acepta un único autor en el repositorio ni ausencia de algún integrante en el video con cámara activa.
 

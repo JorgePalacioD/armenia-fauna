@@ -1,0 +1,46 @@
+{
+  "repositorio": "https://github.com/JorgePalacioD/armenia-fauna",
+  "video_sustentacion": "",
+  "biblioteca": {
+    "base_datos": "",
+    "enlaces_institucionales": ["", "", ""]
+  },
+  "integrantes": [
+    {
+      "id": "I1",
+      "nombre": "Jorge Andres Palacio Diaz",
+      "ficha": "55543",
+      "correo": "andyfac@hotmail.com",
+      "github_user": "JorgePalacioD",
+      "rol": "Líder / Arquitecto + Backend API",
+      "areas": ["/app/core/", "/app/models/", "/app/api/v1/endpoints/animals.py", "/app/api/v1/endpoints/reports.py"]
+    },
+    {
+      "id": "I2",
+      "nombre": "Moises David Perdomo Perpiñan",
+      "ficha": "55543",
+      "correo": "Moises.perdomop@cun.edu.co",
+      "github_user": "moisesperdomop-cloud",
+      "rol": "Backend sanitario + Calidad",
+      "areas": ["/app/api/v1/endpoints/health.py", "/app/api/v1/endpoints/sterilizations.py", "/app/api/v1/endpoints/adoptions.py", "/app/services/", "/tests/", "/tools/"]
+    },
+    {
+      "id": "I3",
+      "nombre": "Gustavo Adolfo Mercado Paternina",
+      "ficha": "55537",
+      "correo": "gustavo.mercadopa@cun.edu.co",
+      "github_user": "gustavomercadopa-max",
+      "rol": "Frontend Web + Cliente Móvil",
+      "areas": ["/frontend/", "/mobile/"]
+    },
+    {
+      "id": "I4",
+      "nombre": "Kevin Alejandro Parra Cifuentes",
+      "ficha": "55537",
+      "correo": "Kevin.parra@cun.edu.co",
+      "github_user": "KevinAlejandroParra",
+      "rol": "Cliente Escritorio + Documentación ISO/QA",
+      "areas": ["/desktop/", "/docs/", "/Proyecto.md", "/README.md"]
+    }
+  ]
+}
