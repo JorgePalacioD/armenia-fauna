@@ -19,7 +19,7 @@ API_URL=http://servidor:8000/api/v1 python3 client.py
 
 ```bash
 pip install -r requirements.txt
-pyinstaller --onefile --name ArmeniaFauna client.py
+pyinstaller --onefile --windowed --name ArmeniaFauna client.py
 ```
 
 El ejecutable queda en `dist/ArmeniaFauna.exe` (Windows) o `dist/ArmeniaFauna` (Linux/macOS).
